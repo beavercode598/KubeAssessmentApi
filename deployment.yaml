@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubeassessmentapi-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubeassessmentapi
+  template:
+    metadata:
+      labels:
+        app: kubeassessmentapi
+    spec:
+      containers:
+      - name: kubeassessmentapi
+        image: kubeassessmentapi:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
